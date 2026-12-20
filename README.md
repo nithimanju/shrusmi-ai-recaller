@@ -94,6 +94,28 @@ shrusmi serve --source-url http://localhost:8000
 
 Then open the player, add a PDF or Markdown file, and press play. A `docker compose` file that starts both apps is planned. A standalone mode with no other services is planned after v1.0.
 
+### Development setup
+
+Local, with [uv](https://docs.astral.sh/uv/):
+
+```powershell
+uv sync --extra dev
+```
+
+```powershell
+uv run pytest -q
+```
+
+In Docker (copy `.env.example` to `.env` first if you need to change `SHRUSMI_SOURCE_URL`):
+
+```powershell
+docker compose -f docker/dev/docker-compose.yml up -d --build
+```
+
+```powershell
+docker compose -f docker/dev/docker-compose.yml exec dev pytest -q
+```
+
 ## Roadmap
 
 | Release | Theme | Done when |
