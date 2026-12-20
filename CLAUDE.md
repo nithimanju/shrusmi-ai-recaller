@@ -60,7 +60,8 @@ These rules apply to every task in this repository. They describe how to work, n
 
 **Readability**
 - Use names a newcomer can understand without context.
-- Comment the *why*, not the *what*. Link the decision ID or source for non-obvious choices.
+- Don't restate in code a decision already recorded in `decision.md` or another doc: no comments or docstrings that repeat its reasons. The doc is the single place for it, which keeps the code clean.
+- Comment only non-obvious logic that no doc explains, and then the *why*, not the *what*.
 - Keep code compact, but never at the cost of clarity.
 
 **Security**
@@ -113,7 +114,7 @@ Every piece of work starts from an issue. Its key is **`SAR-{n}`**, where `n` co
 | PR body | first line `Closes #<GitHub number>` | `Closes #4` |
 
 Rules:
-1. **Next key:** list issues with `gh issue list --state all --search "SAR- in:title"` and use the highest number plus 1. Never reuse a number, even from a closed issue.
+1. **Next key:** find the highest number used so far in both issue titles (`gh issue list --state all --search "SAR- in:title"`) and commit subjects (`git log --all --oneline | grep -o "SAR-[0-9]*"`), then add 1. Never reuse a number, even from a closed issue or an old commit.
 2. **No work without a key.** If the work has no issue yet, create the issue first.
 3. Commits and PRs use the key of the issue they belong to, followed by their own short description. One commit may serve only one issue.
 4. The commit body says *why*, as in section 8. The PR body links the decision entry it follows.
