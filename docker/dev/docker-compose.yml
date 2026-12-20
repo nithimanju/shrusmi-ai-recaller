@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: ../..
+      dockerfile: docker/dev/Dockerfile
+    image: shrusmi-dev:latest
+    container_name: shrusmi-dev
+    working_dir: /workspace
+    command: sleep infinity
+    env_file:
+      - path: ../../.env
+        required: false
+    environment:
+      SHRUSMI_SOURCE_URL: ${SHRUSMI_SOURCE_URL:-http://host.docker.internal:8000}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../../src:/workspace/src
+      - ../../tests:/workspace/tests
