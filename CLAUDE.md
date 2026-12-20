@@ -96,9 +96,27 @@ Add each decision to `docs/internal/decision.md` in this format:
 
 ## 8. Tracking work
 
-- Keep commits small, with one purpose each. The message says what changed and why.
+- Keep commits small, with one purpose each, named as in section 8a. The message says what changed and why.
 - Link the issue number and decision ID in the commit or pull request.
 - Record status changes in the release table of the plan doc when a milestone moves.
+
+## 8a. Naming: issues, branches, commits and PRs
+
+Every piece of work starts from an issue. Its key is **`SAR-{n}`**, where `n` counts up from 1 and is separate from GitHub's own `#` number.
+
+| Item | Format | Example |
+|---|---|---|
+| Issue title | `{KEY}: <short description>` | `SAR-1: Store uploaded originals by sha256` |
+| Branch | `{key}-<short-description>` (lowercase, hyphens) | `sar-1-store-originals-by-sha256` |
+| Commit subject | `{KEY}: <short description>` (imperative, at most 72 characters) | `SAR-1: Hash uploads while streaming` |
+| PR title | `{KEY}: <short description>` | `SAR-1: Store uploaded originals by sha256` |
+| PR body | first line `Closes #<GitHub number>` | `Closes #4` |
+
+Rules:
+1. **Next key:** list issues with `gh issue list --state all --search "SAR- in:title"` and use the highest number plus 1. Never reuse a number, even from a closed issue.
+2. **No work without a key.** If the work has no issue yet, create the issue first.
+3. Commits and PRs use the key of the issue they belong to, followed by their own short description. One commit may serve only one issue.
+4. The commit body says *why*, as in section 8. The PR body links the decision entry it follows.
 
 ## 9. Explaining to people
 
